@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FFB800">
+<title>About Us | ASE, Advanced Software Engineering Club NMIT</title>
+<meta name="description" content="ASE is the student software club of Nitte Meenakshi Institute of Technology, Bengaluru. Re-search. Build. Innovate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:ital,wght@0,500;0,700;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="about.css">
+</head>
+<body>
+<div id="bar"></div>
+<div id="cursor-lens" aria-hidden="true"></div>
+
+<header id="nav">
+  <a class="brand" href="index.html"><img data-logo alt="ASE logo"><span>ASE</span></a>
+  <button id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+  <nav>
+    <a href="index.html">Home</a>
+    <a class="active" href="index.html">About Us</a>
+    <a href="#events">Events</a>
+    <a href="#team">Team</a>
+    <a href="login.html">Login</a>
+    <a class="btn sm" href="login.html#signup">Join the Club</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="glow"></div>
+    <div class="hero-brand-lockup">
+      <h1 class="hero-mega">ASE</h1>
+      <p class="hero-tagline">ADVANCED SOFTWARE ENGINEERING · NMIT</p>
+    </div>
+    <h2>Where curious students become <span class="hl">software <span class="typewriter" aria-hidden="true">engineers</span><span class="sr-only">engineers and developers</span></span></h2>
+    <p class="lead">ASE stands for Advanced Software Engineering. We are a student club at Nitte Meenakshi Institute of Technology, Bengaluru, for people who would rather build than just read. We run contests, hackathons and drives.</p>
+    <div class="cta">
+      <a class="btn" href="#team">Meet the team</a>
+      <a class="btn ghost" href="login.html#signup">Join the club</a>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true"><div><span>RE-SEARCH</span><span>BUILD</span><span>INNOVATE</span><span>RE-SEARCH</span><span>BUILD</span><span>INNOVATE</span><span>RE-SEARCH</span><span>BUILD</span><span>INNOVATE</span><span>RE-SEARCH</span><span>BUILD</span><span>INNOVATE</span></div></div>
+
+  <!-- STATS -->
+  <section class="stats reveal">
+    <div><b id="stat-events">0</b><span>Events featured</span></div>
+    <div><b id="stat-domains">0</b><span>Team domains</span></div>
+    <div><b id="stat-members">0</b><span>Core members</span></div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="sec">
+    <p class="eyebrow">What we stand for</p>
+    <h2>Three ideas behind everything we do</h2>
+    <div class="grid3">
+      <article class="card reveal"><i class="num">01</i><h3>Re-search</h3><p>Good software starts with a good question. We read, compare and test before we write a single line of code.</p></article>
+      <article class="card reveal"><i class="num">02</i><h3>Build</h3><p>Ideas are worthless until they run. Our events push teams to ship working products, not slide decks.</p></article>
+      <article class="card reveal"><i class="num">03</i><h3>Innovate</h3><p>We pick real problems, from city traffic to campus puzzles, and try new ways to solve them.</p></article>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section class="sec" id="events">
+    <p class="eyebrow">Our events</p>
+    <h2>What we have been up to</h2>
+    <p class="sub">Pick an event to read about it. Click a poster to see it full size.</p>
+    <div class="ev-tabs" id="evTabs" role="tablist"></div>
+    <div class="ev-panel" id="evPanel"></div>
+  </section>
+
+  <!-- WHY JOIN -->
+  <section class="sec" id="why">
+    <p class="eyebrow">Why join</p>
+    <h2>Because the best way to learn software is to ship it</h2>
+    <p class="sub">Every branch and every year is welcome. No experience needed.</p>
+    <div class="grid3">
+      <article class="card reveal"><i class="num">01</i><h3>Build real projects</h3><p>Work on running tools and event platforms, not just assignments.</p></article>
+      <article class="card reveal"><i class="num">02</i><h3>Compete and organise</h3><p>Take part in hackathons and contests like I-Solve, Code Conspiracy and VibeCraft, and help run the next ones.</p></article>
+      <article class="card reveal"><i class="num">03</i><h3>Learn from seniors</h3><p>Get advice from people who have already been through the same subjects and tools.</p></article>
+      <article class="card reveal"><i class="num">04</i><h3>Find your domain</h3><p>Choose from code, research, design, documentation or social media.</p></article>
+      <article class="card reveal"><i class="num">05</i><h3>Find your team</h3><p>Meet your future hackathon teammates and friends who last beyond college.</p></article>
+      <article class="card reveal"><i class="num">06</i><h3>Build a portfolio</h3><p>Graduate with projects and event experience you can put on a resume and talk about in interviews.</p></article>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="sec" id="team">
+    <p class="eyebrow">Meet the team</p>
+    <h2>The people behind ASE</h2>
+    <div class="team-grid" id="teamGrid"></div>
+  </section>
+
+  <!-- CTA -->
+  <section class="join reveal">
+    <h2>Want to be part of this?</h2>
+    <p>Create an account to join the next ASE batch.</p>
+    <a class="btn dark" href="login.html#signup">Join the club</a>
+  </section>
+</main>
+
+<footer>
+  <div class="f-grid">
+    <div><a class="brand" href="index.html"><img data-logo alt=""><span>ASE</span></a><p>Advanced Software Engineering Club<br>Nitte Meenakshi Institute of Technology, Bengaluru</p><p class="amber">Re-search. Build. Innovate.</p></div>
+    <div><h4>Quick links</h4><a href="index.html">Home</a><a href="index.html">About Us</a><a href="#events">Upcoming Events</a><a href="login.html">Login</a><a href="login.html#signup">Sign Up</a></div>
+    <div><h4>Find us</h4><a href="https://www.instagram.com/ase_club_nmit/" target="_blank" rel="noopener">Instagram @ase_club_nmit</a><a href="https://www.nmit.ac.in" target="_blank" rel="noopener">www.nmit.ac.in</a><p>#ase.nmit</p></div>
+  </div>
+  <p class="copy">© ASE Club, NMIT. All rights reserved.</p>
+</footer>
+
+<div id="lightbox"><img alt="Event poster, full size"></div>
+<script src="about.js"></script>
+</body>
+</html>

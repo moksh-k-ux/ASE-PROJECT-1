@@ -271,8 +271,82 @@ document.addEventListener("DOMContentLoaded", function () {
   /* Enigma-style circular difference lens + card spotlight & 3D tilt */
   if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
     var lens = $("#cursor-lens");
+    var lensText = $(".cursor-lens-text", lens);
     var lx = -200, ly = -200, tx = -200, ty = -200;
     var activeCard = null;
+    var lensTextTarget = null;
+    var lensTextMarkup = "";
+
+    function findTextTarget(element) {
+      while (element && element !== document.body) {
+        if (element.namespaceURI === "http://www.w3.org/1999/xhtml" &&
+            Array.prototype.some.call(element.childNodes, function (node) {
+              return node.nodeType === 3 && node.textContent.trim();
+            })) {
+          return element;
+        }
+        element = element.parentElement;
+      }
+      return null;
+    }
+
+    function positionLensText() {
+      if (!lensText || !lensTextTarget || !lens.classList.contains("expand")) return;
+      var clone = lensText.firstElementChild;
+      if (!clone) return;
+      var rect = lensTextTarget.getBoundingClientRect();
+      clone.style.left = (rect.left - (lx - lens.clientWidth / 2)) + "px";
+      clone.style.top = (rect.top - (ly - lens.clientHeight / 2)) + "px";
+    }
+
+    function showLensText(target) {
+      if (!lensText) return;
+      var markup = target ? target.innerHTML : "";
+      if (target !== lensTextTarget || markup !== lensTextMarkup) {
+        lensTextTarget = target;
+        lensTextMarkup = markup;
+        lensText.innerHTML = "";
+        if (target) {
+          var clone = target.cloneNode(true);
+          var sourceNodes = [target].concat(Array.prototype.slice.call(target.querySelectorAll("*")));
+          var cloneNodes = [clone].concat(Array.prototype.slice.call(clone.querySelectorAll("*")));
+          var styleProperties = [
+            "display", "font-family", "font-size", "font-style", "font-weight",
+            "letter-spacing", "line-height", "text-align", "text-decoration",
+            "text-transform", "vertical-align", "white-space", "word-break",
+            "overflow-wrap", "padding-top", "padding-right", "padding-bottom", "padding-left"
+          ];
+
+          sourceNodes.forEach(function (source, index) {
+            var computed = window.getComputedStyle(source);
+            styleProperties.forEach(function (property) {
+              cloneNodes[index].style.setProperty(property, computed.getPropertyValue(property));
+            });
+            cloneNodes[index].style.setProperty("color", "#000", "important");
+            cloneNodes[index].style.setProperty("-webkit-text-fill-color", "#000", "important");
+            cloneNodes[index].style.setProperty("text-shadow", "none", "important");
+            cloneNodes[index].style.setProperty("background", "transparent", "important");
+            cloneNodes[index].removeAttribute("id");
+          });
+
+          clone.style.position = "absolute";
+          clone.style.left = "0";
+          clone.style.top = "0";
+          clone.style.width = target.getBoundingClientRect().width + "px";
+          clone.style.height = target.getBoundingClientRect().height + "px";
+          clone.style.maxWidth = "none";
+          clone.style.margin = "0";
+          clone.style.boxSizing = "border-box";
+          clone.style.transform = "none";
+          clone.style.zIndex = "1";
+          clone.querySelectorAll("img,svg,video,canvas").forEach(function (media) {
+            media.style.visibility = "hidden";
+          });
+          lensText.appendChild(clone);
+        }
+      }
+      positionLensText();
+    }
 
     document.addEventListener("pointermove", function (e) {
       tx = e.clientX;
@@ -284,8 +358,9 @@ document.addEventListener("DOMContentLoaded", function () {
           ly = ty;
           lens.classList.add("active");
         }
-        var overText = e.target.closest("h1, h2, .hero, .strip, .stats b");
-        lens.classList.toggle("expand", Boolean(overText));
+        var textTarget = findTextTarget(e.target);
+        lens.classList.toggle("expand", Boolean(textTarget));
+        showLensText(textTarget);
       }
 
       var target = e.target.closest(".card, .dom");
@@ -309,6 +384,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.addEventListener("pointerleave", function () {
       if (lens) lens.classList.remove("active");
+      if (lens) lens.classList.remove("expand");
+      showLensText(null);
       if (activeCard) {
         activeCard.style.setProperty("--rx", "0deg");
         activeCard.style.setProperty("--ry", "0deg");
@@ -322,6 +399,7 @@ document.addEventListener("DOMContentLoaded", function () {
         ly += (ty - ly) * 0.22;
         lens.style.left = lx.toFixed(1) + "px";
         lens.style.top = ly.toFixed(1) + "px";
+        positionLensText();
         requestAnimationFrame(animateLens);
       })();
     }

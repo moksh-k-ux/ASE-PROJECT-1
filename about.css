@@ -49,6 +49,7 @@ img{max-width:100%;display:block}
   width:88px;
   height:88px;
   border-radius:50%;
+  overflow:hidden;
   background:rgba(255,255,255,.72);
   mix-blend-mode:difference;
   pointer-events:none;
@@ -61,9 +62,10 @@ img{max-width:100%;display:block}
 #cursor-lens.expand{
   width:124px;
   height:124px;
-  background:linear-gradient(135deg,#FFB800 0%,#FF6B35 38%,#FF3D77 70%,#A855F7 100%);
-  mix-blend-mode:color;
+  background:rgb(185,99,255);
+  mix-blend-mode:normal;
 }
+.cursor-lens-text{position:absolute;inset:0;pointer-events:none}
 
 /* Floating glass pill navbar */
 header{

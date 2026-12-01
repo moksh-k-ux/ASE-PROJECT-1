@@ -4,7 +4,7 @@
 
 ### Re-search. Build. Innovate. One codebase at a time!
 
-🌐 [Deployed Link](https://ase-about-page.vercel.app/) • 📘 [GitHub-Repo Link](#)
+🌐 [Deployed Link](https://ase-about-page.vercel.app/) • 📘 [GitHub-Repo Link](https://github.com/moksh-k-ux/ASE-PROJECT-1.git)
 
 A sleek, interactive About Us page for the **Advanced Software Engineering (ASE)** student club at **Nitte Meenakshi Institute of Technology (NMIT), Bengaluru**—featuring a dark-and-amber wireframe grid, floating glass pill navigation, and a cursor-tracking X-ray inversion lens.
 
